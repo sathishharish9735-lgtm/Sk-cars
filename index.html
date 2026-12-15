@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SK CARS | Find Your Next Drive</title>
+<meta name="claude:search" content="Website for SK Cars, a used car dealer that buys and sells cars. The first screen asks what you would like to do today, with two white cards: buy a car or sell my car. Buyers browse cars with full details; sellers send car details and photos. Red, black and white design with a red SK logo and a menu button.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="#" id="home"><svg class="mark" viewBox="0 0 48 48" role="img" aria-label="SK CARS logo"><rect x="1" y="1" width="46" height="46" rx="13" fill="#E63B2E" stroke="#E63B2E" stroke-width="1.5"/><g transform="translate(9 -1) scale(.62)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" d="M20 15.5C17 12.5 10 13.5 10 18c0 5 10.500 4.500 10.500 10 0 5-7.500 6-11 3"/><path stroke="#fff" d="M29 13v22M38 13L29 24M31.500 22L38 35"/></g><path d="M9 38v-4l4-1.200 3.500-3.300h14l3.500 3.300 4 1.200v4z" fill="#fff"/><path d="M15.500 32.500l2-2h5v2zM25 32.500v-2h5.500l2 2z" fill="#E63B2E"/><circle cx="16.500" cy="38" r="3" fill="#E63B2E" stroke="#fff" stroke-width="1.600"/><circle cx="31.500" cy="38" r="3" fill="#E63B2E" stroke="#fff" stroke-width="1.600"/></svg><span><span class="name">SK CARS</span><span class="tag">DRIVE YOUR DREAM</span></span></a>
+<button type="button" class="burger" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div>
+<div id="menu" hidden><button type="button" data-go="home">Home</button><button type="button" data-go="buy">Buy a car</button><button type="button" data-go="sell">Sell my car</button><button type="button" id="adm">Admin login</button></div>
+</header>
+<div class="wrap">
+<main>
+
+<div id="v-home">
+<div class="hero">
+<h1>What would you like <span>to do today?</span></h1>
+<p class="lead">Choose an option to get started. We’ll show you the details you need.</p>
+</div>
+<div class="opts">
+<button type="button" class="opt" data-go="buy"><span class="ic" style="color:#F5B700"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g fill="currentColor"><path d="M16 27l6.500-10.500h13L45 27z"/><rect x="4" y="26" width="48" height="15" rx="5.500"/><g style="fill:var(--surface)"><path d="M20.500 26l4.200-7h5.300v7zM33 26v-7h3l5.500 7z"/><circle cx="15" cy="41" r="7"/><circle cx="41" cy="41" r="7"/></g><circle cx="15" cy="41" r="4.500"/><circle cx="41" cy="41" r="4.500"/></g></svg></span><b>I want to buy a car</b><p>Browse available cars, prices and specifications.</p><span class="cta">EXPLORE CARS ↗</span></button>
+<button type="button" class="opt" data-go="sell"><span class="ic" style="color:#F5B700"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g transform="rotate(45 28 28)" fill="currentColor"><rect x="17" y="4" width="22" height="30" rx="9"/><path d="M24 33h8v17l-2 3h-4l-2-3z"/><g style="fill:var(--surface)"><circle cx="28" cy="15" r="4"/><rect x="22" y="24" width="12" height="3" rx="1.500"/><rect x="24" y="40" width="3" height="2"/><rect x="24" y="45" width="3" height="2"/></g></g></svg></span><b>I want to sell my car</b><p>Share your car details and upload photos.</p><span class="cta">SELL YOUR CAR ↗</span></button>
+</div>
+</div>
+
+<div id="v-sell" hidden>
+<button type="button" class="back">Back</button>
+<div class="split">
+<form id="f" class="card">
+<div class="row"><div><label for="m" style="margin-top:0">Make and model</label><input id="m" required placeholder="e.g. Hyundai i20"></div><div><label for="y" style="margin-top:0">Year</label><input id="y" type="number" min="1990" max="2026" required placeholder="e.g. 2019"></div></div>
+<div class="row"><div><label for="km">Kilometres driven</label><input id="km" type="number" min="0" required placeholder="e.g. 45000"></div><div><label for="fu">Fuel</label><select id="fu"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></div></div>
+<div class="row"><div><label for="tr">Gearbox</label><select id="tr"><option>Manual</option><option>Automatic</option></select></div><div><label for="ow">Owners so far</label><select id="ow"><option>1st owner</option><option>2nd owner</option><option>3rd or more</option></select></div></div>
+<div class="row"><div><label for="co">Colour</label><input id="co" required placeholder="e.g. White"></div><div><label for="rs">Registered in (state)</label><input id="rs" placeholder="State"></div></div>
+<div class="row"><div><label for="ins">Insurance</label><select id="ins"><option>Comprehensive</option><option>Third party</option><option>Expired</option><option>No insurance</option></select></div><div><label for="acc">Accident history</label><select id="acc"><option>No accidents</option><option>Minor</option><option>Major</option></select></div></div>
+<div class="row"><div><label for="svc">Service history</label><select id="svc"><option>Full</option><option>Partial</option><option>None</option></select></div><div><label for="kys">Keys available</label><select id="kys"><option>2 keys</option><option>1 key</option></select></div></div>
+<fieldset class="feats"><legend>Features</legend><label><input type="checkbox" class="ft" value="AC">AC</label><label><input type="checkbox" class="ft" value="Power windows">Power windows</label><label><input type="checkbox" class="ft" value="Airbags">Airbags</label><label><input type="checkbox" class="ft" value="ABS">ABS</label><label><input type="checkbox" class="ft" value="Music system">Music system</label><label><input type="checkbox" class="ft" value="Sunroof">Sunroof</label><label><input type="checkbox" class="ft" value="Reverse camera">Reverse camera</label></fieldset>
+<label for="ex">Your expected price</label><input id="ex" placeholder="Optional">
+<label for="nt">Condition and any issues</label><textarea id="nt" rows="3" placeholder="Accidents, repairs, service history, anything we should know"></textarea>
+<label for="ph">Photos (up to 8)</label><input id="ph" type="file" accept="image/*" multiple>
+<div class="hint">Add front, back, both sides, interior and dashboard. The first photo is shown in your listing.</div>
+<div class="pv" id="pv"></div>
+<div class="row"><div><label for="nm">Your name</label><input id="nm" required></div><div><label for="ci">City</label><input id="ci" required></div></div>
+<label for="p">Phone number</label><input id="p" type="tel" required placeholder="Your mobile number">
+<div class="hint">Your phone number is shown on your listing so buyers can call you.</div>
+<div class="row"><div><label for="em">Email (optional)</label><input id="em" type="email" placeholder="you@example.com"></div><div><label for="ct">Best time to call</label><select id="ct"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></div>
+<button type="submit" class="go">SEND MY CAR DETAILS</button>
+<div id="done" role="status">Thanks! Your car is now listed under <a href="#buy" id="tobuy">Cars for sale</a>. We’ll call you within 2 hours with your offer.</div>
+</form>
+</div>
+</div>
+
+<div id="v-buy" hidden>
+<button type="button" class="back">Back</button>
+<h2 style="margin-bottom:16px">Cars for sale</h2>
+<div class="amsg" id="amsg" role="status" hidden></div>
+<form id="pw" hidden><input id="pwi" type="password" inputmode="numeric" autocomplete="off" aria-label="Admin password" placeholder="Admin password"><button type="submit" class="go">UNLOCK</button></form>
+<div class="cars" id="cars"></div>
+</div>
+
+<div id="contact" hidden>
+<div class="contact"><div><h3>Want to see a car in person?</h3><p>Visit the showroom or call us to book a test drive.</p></div><a href="#" id="cn2">BOOK A TEST DRIVE</a></div>
+</div>
+</main>
+<footer>© 2026 SK CARS. Replace the phone number with your own.</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
